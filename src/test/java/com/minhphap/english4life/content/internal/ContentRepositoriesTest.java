@@ -25,7 +25,7 @@ public class ContentRepositoriesTest {
 
     @Test
     void returnsOnlyPublishedLessonsInDisplayOrder() {
-        Topic topic = topics.save(new Topic(Level.A1, "greetings", "Greetings", 1));
+        Topic topic = topics.save(new Topic(Level.A1, "greetingss", "Greetings", 1));
         Lesson second = lessons.save(new Lesson(topic, "Second", 2));
         Lesson first = lessons.save(new Lesson(topic, "First", 1));
         lessons.save(new Lesson(topic, "Still a draft", 3));
@@ -48,5 +48,16 @@ public class ContentRepositoriesTest {
         List<Sentence> result = sentences.findByLessonIdOrderByPosition(lesson.getId());
 
         assertThat(result).extracting(Sentence::getPosition).containsExactly(1, 2);
+    }
+
+    @Test
+    void existsByIdAndStatusMatchesOnlyTheGivenStatus() {
+        Topic topic = topics.save(new Topic(Level.A1, "shopping", "Shopping", 1));
+        Lesson draft = lessons.save(new Lesson(topic, "Draft", 1));
+        Lesson published = lessons.save(new Lesson(topic, "Published", 2));
+        published.publish();
+
+        assertThat(lessons.existsByIdAndStatus(draft.getId(), LessonStatus.PUBLISHED)).isFalse();
+        assertThat(lessons.existsByIdAndStatus(published.getId(), LessonStatus.PUBLISHED)).isTrue();
     }
 }

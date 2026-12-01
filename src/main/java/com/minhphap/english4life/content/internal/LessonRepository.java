@@ -6,4 +6,5 @@ import java.util.List;
 
 interface LessonRepository extends JpaRepository<Lesson, Long> {
     List<Lesson> findByTopicIdAndStatusOrderByDisplayOrder(Long topicId, LessonStatus status);
+    boolean existsByIdAndStatus(Long id, LessonStatus status);
 }
