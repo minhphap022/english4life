@@ -15,3 +15,11 @@ management:
     web:
       exposure:
         include: health, info
+
+app:
+  tts:
+    azure:
+      region: eastasia
+      key: ${AZURE_SPEECH_KEY:}
+      voice: en-US-EmmaNeural
+      slow-rate: "-30%"
