@@ -55,6 +55,11 @@ class AzureSpeechAudioGenerator implements AudioGenerator {
         }
     }
 
+    @Override
+    public String voiceName() {
+        return props.voice();
+    }
+
     private String buildSsml(String text, AudioSpeed speed) {
         String safeText = HtmlUtils.htmlEscape(text);
         String spoken = speed == AudioSpeed.SLOW
