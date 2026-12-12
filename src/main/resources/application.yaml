@@ -28,3 +28,7 @@ app:
   audio:
     storage:
       dir: ./data/audio
+
+modulith:
+  events:
+    republish-outstanding-events-on-restart: true
