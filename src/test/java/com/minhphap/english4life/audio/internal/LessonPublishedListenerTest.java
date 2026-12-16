@@ -12,7 +12,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
-class LessonPublishedLestenerTest {
+class LessonPublishedListenerTest {
     SentenceTexts texts = mock(SentenceTexts.class);
     AudioAssetService audio = mock(AudioAssetService.class);
     LessonPublishedListener listener = new LessonPublishedListener(texts, audio);
