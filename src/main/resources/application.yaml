@@ -23,6 +23,8 @@ app:
       key: ${AZURE_SPEECH_KEY:}
       voice: en-US-EmmaNeural
       slow-rate: "-30%"
+      connect-timeout: 3s
+      read-timeout: 15s
     quota:
       monthly-char-limit: 400000
   audio:

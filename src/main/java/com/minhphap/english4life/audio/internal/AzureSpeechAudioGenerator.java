@@ -4,12 +4,14 @@ import com.minhphap.english4life.audio.AudioGenerationException;
 import com.minhphap.english4life.audio.AudioGenerator;
 import com.minhphap.english4life.audio.AudioSpeed;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.util.HtmlUtils;
 
+import java.net.http.HttpClient;
 import java.nio.charset.StandardCharsets;
 
 @Component
@@ -22,8 +24,14 @@ class AzureSpeechAudioGenerator implements AudioGenerator {
 
     AzureSpeechAudioGenerator(AzureSpeechProperties props) {
         this.props = props;
+        HttpClient httpClient = HttpClient.newBuilder()
+                .connectTimeout(props.connectTimeout())
+                .build();
+        JdkClientHttpRequestFactory requestFactory = new JdkClientHttpRequestFactory(httpClient);
+        requestFactory.setReadTimeout(props.readTimeout());
         this.client = RestClient.builder()
                 .baseUrl("https://" + props.region() + ".tts.speech.microsoft.com")
+                .requestFactory(requestFactory)
                 .build();
     }
 
