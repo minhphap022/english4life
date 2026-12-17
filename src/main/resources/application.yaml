@@ -9,6 +9,8 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+  flyway:
+    ignore-migration-patterns: "*:future,repeatable:missing"
 
 management:
   endpoints:
@@ -34,3 +36,4 @@ app:
 modulith:
   events:
     republish-outstanding-events-on-restart: true
+
